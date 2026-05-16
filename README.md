@@ -20,7 +20,7 @@ POST https://tolatam.com/mcp
 
 Telling an LLM "go search the web for the Uruguay tax holiday" returns whatever a search algorithm thinks is relevant: outdated blog posts, contradictory forum threads, marketing pages from law firms, and a token bill that makes your CFO cry. The model wastes context reading HTML, has no idea which source is authoritative, and confidently hallucinates citations that do not exist.
 
-MCP solves this. Instead of scraping, the model **calls a typed tool**, gets back **deterministic JSON**, and knows exactly where the data came from. Tolatam exposes its entire content database as 17 such tools — visa rules, city cost indices, INDEC inflation, BCU exchange rates, full-text search across guides and country sections — and the AI assistant just *uses* them.
+MCP solves this. Instead of scraping, the model **calls a typed tool**, gets back **deterministic JSON**, and knows exactly where the data came from. Tolatam exposes its entire content database as 17 such tools — visa rules, city cost indices, INDEC inflation, BCU exchange rates, full-text search across guides and country sections — and the AI assistant just _uses_ them.
 
 You plug in one URL. Your AI gets:
 
@@ -118,14 +118,14 @@ curl -X POST https://tolatam.com/mcp \
 
 Real prompts that work end-to-end against the live server:
 
-- *"Compare visa requirements for digital nomads in Uruguay, Argentina and Mexico, and tell me which leads to permanent residency fastest."*
-- *"What is the latest monthly inflation in Argentina according to INDEC, and how does it compare to the last twelve months?"*
-- *"Build me a $2,000 / month budget for living in Montevideo, broken down by housing, food, transport and healthcare."*
-- *"Which Latin American country has the best combination of low cost of living and an easy visa for a retiree on $1,500 / month?"*
-- *"Summarise the Uruguay Tax Holiday 2.0 — who qualifies, what changed, and what should I file with DGI in the first year?"*
-- *"List every visa in your database that requires no minimum income and leads to permanent residency."*
-- *"What is the current USD / UYU rate, and what are reference prices for a basic grocery basket in Uruguay?"*
-- *"Walk me step-by-step through the Argentina residency process for 2026."*
+- _"Compare visa requirements for digital nomads in Uruguay, Argentina and Mexico, and tell me which leads to permanent residency fastest."_
+- _"What is the latest monthly inflation in Argentina according to INDEC, and how does it compare to the last twelve months?"_
+- _"Build me a $2,000 / month budget for living in Montevideo, broken down by housing, food, transport and healthcare."_
+- _"Which Latin American country has the best combination of low cost of living and an easy visa for a retiree on $1,500 / month?"_
+- _"Summarise the Uruguay Tax Holiday 2.0 — who qualifies, what changed, and what should I file with DGI in the first year?"_
+- _"List every visa in your database that requires no minimum income and leads to permanent residency."_
+- _"What is the current USD / UYU rate, and what are reference prices for a basic grocery basket in Uruguay?"_
+- _"Walk me step-by-step through the Argentina residency process for 2026."_
 
 The answers come from the same data set that drives the production site, so anything the public site reflects, the MCP server reflects within the same publish cycle.
 
@@ -136,7 +136,7 @@ The answers come from the same data set that drives the production site, so anyt
 | Tool                                  | Purpose                                                                                                                                                                                |
 | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `list_countries`                      | All 6 covered countries with quantitative metrics — monthly cost (USD), visa difficulty, healthcare score, safety score, English level, minimum budget — plus available sections each. |
-| `get_country_section`                 | Full prose content for one section of one country: `overview`, `visa`, `banking`, `cost-of-living`, `healthcare`, `housing`, `safety`, `taxes`. Sections vary by country.               |
+| `get_country_section`                 | Full prose content for one section of one country: `overview`, `visa`, `banking`, `cost-of-living`, `healthcare`, `housing`, `safety`, `taxes`. Sections vary by country.              |
 | `list_visas` / `get_visa`             | Filterable visa registry (country, purpose, citizenship group) and per-record detail: minimum income, processing time, duration, residency path, highlights.                           |
 | `list_guides` / `get_guide`           | In-depth long-form guides (residency, digital nomad, tax calendar, banking) — metadata index plus full content by slug.                                                                |
 | `list_blog_posts` / `get_blog_post`   | Article-format pieces, currently led by the Uruguay Tax Holiday 2.0 analysis with the 11-year foreign-income exemption rules.                                                          |
@@ -153,14 +153,14 @@ Inputs are validated with [Zod](https://zod.dev) — bad input gives a useful JS
 
 ### Country and section coverage
 
-| Country     | Sections available                                                              | Visa registry | Cities | Live macro                |
-| ----------- | ------------------------------------------------------------------------------- | ------------- | ------ | ------------------------- |
-| Uruguay     | overview, visa, banking, cost-of-living, healthcare, housing, safety, taxes     | ✅             | ✅      | ✅ FX, reference prices    |
-| Argentina   | overview, visa                                                                  | ✅             | ✅      | ✅ INDEC monthly inflation |
-| Mexico      | overview, visa, banking, cost-of-living, healthcare, housing, safety, taxes     | ✅             | ✅      | —                         |
-| Colombia    | overview, visa                                                                  | ✅             | ✅      | —                         |
-| Panama      | overview, visa                                                                  | ✅             | ✅      | —                         |
-| Brazil      | overview, visa                                                                  | ✅             | ✅      | —                         |
+| Country   | Sections available                                                          | Visa registry | Cities | Live macro                 |
+| --------- | --------------------------------------------------------------------------- | ------------- | ------ | -------------------------- |
+| Uruguay   | overview, visa, banking, cost-of-living, healthcare, housing, safety, taxes | ✅            | ✅     | ✅ FX, reference prices    |
+| Argentina | overview, visa                                                              | ✅            | ✅     | ✅ INDEC monthly inflation |
+| Mexico    | overview, visa, banking, cost-of-living, healthcare, housing, safety, taxes | ✅            | ✅     | —                          |
+| Colombia  | overview, visa                                                              | ✅            | ✅     | —                          |
+| Panama    | overview, visa                                                              | ✅            | ✅     | —                          |
+| Brazil    | overview, visa                                                              | ✅            | ✅     | —                          |
 
 ---
 
@@ -241,4 +241,4 @@ The endpoint is free for personal and commercial use, subject only to the soft r
 
 ---
 
-*Built and maintained by the team behind [Tolatam](https://tolatam.com). If you ship something cool on top of the server, [tell us](https://tolatam.com).*
+_Built and maintained by the team behind [Tolatam](https://tolatam.com). If you ship something cool on top of the server, [tell us](https://tolatam.com)._
